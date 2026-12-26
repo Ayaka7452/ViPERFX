@@ -1,0 +1,55 @@
+name: Build signed APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: adopt
+
+      - name: Install Android SDK 37
+        run: |
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" >/dev/null
+          ls "$ANDROID_SDK_ROOT/platforms"
+
+      - name: Prepare signing
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+          KS_STORE_PASS: ${{ secrets.KS_STORE_PASS }}
+          KS_ALIAS: ${{ secrets.KS_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KS_KEY_PASS }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "KS_B64 secret is missing" >&2
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/sign.keystore"
+          {
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/sign.keystore"
+            echo "KEYSTORE_PASSWORD=$KS_STORE_PASS"
+            echo "KEY_ALIAS=$KS_ALIAS"
+            echo "KEY_PASSWORD=$KS_KEY_PASS"
+          } >> local.properties
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ViPERFX-release
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
