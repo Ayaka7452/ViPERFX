@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ViPER4Android</string>
+    <string name="app_name">ViPERFX</string>
     <string name="notification_channel_name">Audio Processing</string>
-    <string name="notification_channel_description">Shows when ViPER4Android is processing audio</string>
-    <string name="notification_title">ViPER4Android</string>
+    <string name="notification_channel_description">Shows when ViPERFX is processing audio</string>
+    <string name="notification_title">ViPERFX</string>
     <string name="notification_text">Audio processing active</string>
     <string name="notification_bulk_op_channel_name">Bulk Operations</string>
     <string name="notification_bulk_op_channel_description">Progress for bulk operations</string>

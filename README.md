@@ -1,6 +1,6 @@
-# ViPER4Android
+# ViPERFX
 
-Material Design 3 UI for ViPER4Android FX. Full feature set of the ViPER4Android DSP engine with a modern interface.
+Material Design 3 UI for ViPER FX. Full feature set of the ViPER FX DSP engine with a modern interface.
 
 ## Features
 
@@ -50,7 +50,7 @@ Material Design 3 UI for ViPER4Android FX. Full feature set of the ViPER4Android
 
 ## Installation
 
-1. Download the latest APK from the [Releases](https://github.com/likelikeslike/ViPER4Android/releases)
+1. Download the latest APK from the [Releases](https://github.com/Ayaka7452/ViPERFX/releases)
 2. Install the APK
 3. Flash the Magisk module from [ViPERFX_RE](https://github.com/likelikeslike/ViPERFX_RE) (or the AIDL variant)
 4. Reboot
@@ -88,14 +88,14 @@ Material Design 3 UI for ViPER4Android FX. Full feature set of the ViPER4Android
 
 - **How do I install as a privileged system app (per-app mode without root)?**
 
-    > Place the APK in `/system/priv-app/ViPER4Android/` and add a privileged-permission
+    > Place the APK in `/system/priv-app/ViPERFX/` and add a privileged-permission
     > allowlist so the OS grants `MODIFY_AUDIO_ROUTING`:
     >
     > ```xml
-    > <!-- /system/etc/permissions/privapp-permissions-viper4android.xml -->
+    > <!-- /system/etc/permissions/privapp-permissions-viperfx.xml -->
     > <?xml version="1.0" encoding="utf-8"?>
     > <permissions>
-    >     <privapp-permissions package="com.llsl.viper4android">
+    >     <privapp-permissions package="com.ayaka7452.viperfx">
     >         <permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
     >     </privapp-permissions>
     > </permissions>
